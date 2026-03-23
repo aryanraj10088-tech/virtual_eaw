@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A1sheet — Virtual Events, Simply.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+ 
+  <!-- NAV -->
+  <nav>
+    <span class="logo">A1sheet</span>
+    <ul>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+    <div class="nav-right">
+      <span id="nav-username" class="nav-username hidden"></span>
+      <button id="nav-create-btn" class="btn-nav secondary hidden" onclick="openModal('create-event-modal')">+ Create Event</button>
+      <button id="nav-auth-btn" class="btn-nav" onclick="openModal('auth-modal')">Get started</button>
+      <button id="nav-logout-btn" class="btn-nav danger hidden" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+ 
+  <!-- HERO -->
+  <section class="hero">
+    <p class="tag">Virtual Events &amp; Webinars</p>
+    <h1>Host events<br><em>people actually</em><br>show up for.</h1>
+    <p class="hero-sub">A1sheet makes running webinars, workshops, and online conferences feel like the easiest thing you've done all week.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary" onclick="openModal('auth-modal'); return false;">Start free →</a>
+      <a href="#events" class="btn-ghost">See events</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span id="stat-events">—</span>events hosted</div>
+      <div class="stat"><span>190</span>countries</div>
+      <div class="stat"><span>99.9%</span>uptime</div>
+    </div>
+  </section>
+ 
+  <!-- FEATURES -->
+  <section id="features" class="features">
+    <h2>Everything you need.<br>Nothing you don't.</h2>
+    <div class="features-grid">
+      <div class="feature"><div class="feat-num">01</div><h3>HD Streaming</h3><p>Crystal-clear video for up to 10,000 attendees. Low latency, no buffering.</p></div>
+      <div class="feature"><div class="feat-num">02</div><h3>Smart Registration</h3><p>Branded pages, custom fields, and one-click sign-up — ready in minutes.</p></div>
+      <div class="feature"><div class="feat-num">03</div><h3>Live Engagement</h3><p>Polls, Q&amp;A, reactions, and chat moderation that keeps the crowd alive.</p></div>
+      <div class="feature"><div class="feat-num">04</div><h3>Auto Recordings</h3><p>Every session recorded, processed, and ready for on-demand replay.</p></div>
+      <div class="feature"><div class="feat-num">05</div><h3>Real Analytics</h3><p>Know exactly when people engaged, left, and what they clicked.</p></div>
+      <div class="feature"><div class="feat-num">06</div><h3>Team Controls</h3><p>Roles, backstage, co-hosts, and green-room — all in one clean panel.</p></div>
+    </div>
+  </section>
+ 
+  <!-- EVENTS -->
+  <section id="events" class="events">
+    <div class="events-header">
+      <h2>Live &amp; upcoming</h2>
+      <button class="btn-ghost" onclick="openModal('create-event-modal')">+ Host your own</button>
+    </div>
+    <div class="events-list" id="events-list">
+      <div class="loading-row">Loading events…</div>
+    </div>
+  </section>
+ 
+  <!-- PRICING -->
+  <section id="pricing" class="pricing">
+    <h2>Honest pricing.</h2>
+    <p class="pricing-sub">Start free. Upgrade when you're ready. No surprises.</p>
+    <div class="plans">
+      <div class="plan">
+        <div class="plan-name">Free</div>
+        <div class="plan-price">$0</div>
+        <ul>
+          <li>100 attendees</li>
+          <li>5 events/month</li>
+          <li>Basic polls &amp; Q&amp;A</li>
+          <li>7-day recordings</li>
+        </ul>
+        <button class="plan-btn outline" onclick="openModal('auth-modal')">Get started</button>
+      </div>
+      <div class="plan featured">
+        <div class="plan-tag">Most popular</div>
+        <div class="plan-name">Pro</div>
+        <div class="plan-price">$49<span>/mo</span></div>
+        <ul>
+          <li>1,000 attendees</li>
+          <li>Unlimited events</li>
+          <li>Custom branding</li>
+          <li>Full analytics</li>
+          <li>1-year recordings</li>
+        </ul>
+        <button class="plan-btn solid" onclick="openModal('auth-modal')">Start trial</button>
+      </div>
+      <div class="plan">
+        <div class="plan-name">Enterprise</div>
+        <div class="plan-price">Custom</div>
+        <ul>
+          <li>Unlimited attendees</li>
+          <li>White-label</li>
+          <li>SSO &amp; SAML</li>
+          <li>Dedicated support</li>
+        </ul>
+        <button class="plan-btn outline" onclick="alert('Our team will reach out to you shortly!')">Talk to us</button>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- CTA -->
+  <section class="cta">
+    <h2>Ready to run your<br><em>best event yet?</em></h2>
+    <button class="btn-primary" onclick="openModal('auth-modal')">Create your first event — free</button>
+  </section>
+ 
+  <!-- FOOTER -->
+  <footer>
+    <span class="logo">A1sheet</span>
+    <div class="footer-links">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#">Blog</a>
+      <a href="#">Contact</a>
+    </div>
+    <p>© 2026 A1sheet</p>
+  </footer>
+ 
+  <!-- ══ AUTH MODAL ══════════════════════════════════ -->
+  <div class="modal-overlay hidden" id="auth-modal" onclick="closeOnOverlay(event, 'auth-modal')">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('auth-modal')">✕</button>
+      <div class="modal-tabs">
+        <button class="tab active" onclick="switchTab('login')">Login</button>
+        <button class="tab" onclick="switchTab('register')">Register</button>
+      </div>
+ 
+      <!-- LOGIN -->
+      <div id="login-form">
+        <h3>Welcome back</h3>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="login-email" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" />
+        </div>
+        <p class="form-error hidden" id="login-error"></p>
+        <button class="form-btn" onclick="login()">Login →</button>
+      </div>
+ 
+      <!-- REGISTER -->
+      <div id="register-form" class="hidden">
+        <h3>Create account</h3>
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" id="reg-name" placeholder="Your name" />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="reg-email" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="reg-password" placeholder="Min 6 characters" />
+        </div>
+        <p class="form-error hidden" id="reg-error"></p>
+        <button class="form-btn" onclick="register()">Create account →</button>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ══ CREATE EVENT MODAL ══════════════════════════ -->
+  <div class="modal-overlay hidden" id="create-event-modal" onclick="closeOnOverlay(event, 'create-event-modal')">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('create-event-modal')">✕</button>
+      <h3>Create an event</h3>
+      <div class="form-group">
+        <label>Title</label>
+        <input type="text" id="ev-title" placeholder="e.g. UX Design Masterclass" />
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <input type="text" id="ev-category" placeholder="e.g. Design, AI, Product…" />
+      </div>
+      <div class="form-group">
+        <label>Date &amp; Time</label>
+        <input type="datetime-local" id="ev-date" />
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="ev-desc" rows="3" placeholder="What's this event about?"></textarea>
+      </div>
+      <p class="form-error hidden" id="ev-error"></p>
+      <button class="form-btn" onclick="createEvent()">Publish event →</button>
+    </div>
+  </div>
+ 
+  <!-- ══ TOAST ═══════════════════════════════════════ -->
+  <div class="toast hidden" id="toast"></div>
+ 
+  <script src="script.js"></script>
+</body>
+</html>

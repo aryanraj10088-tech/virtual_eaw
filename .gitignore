@@ -1,0 +1,52 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor/IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
+
+# Dependencies
+node_modules/
+vendor/
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Build output
+dist/
+build/
+out/
+*.o
+*.class
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Java
+*.jar
+*.war
+
+# Compiled binaries
+*.exe
+*.dll
+*.so
+
+# Temp files
+tmp/
+temp/
+*.tmp
+*.bak
